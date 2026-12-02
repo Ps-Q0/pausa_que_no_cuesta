@@ -1,0 +1,36 @@
+/* ESTILOS DEL MÓDULO MAPA DE LUGARES DE DESCANSO. Prefijo .ds- ; usa la paleta de styles.css */
+.ds-acciones{margin-bottom:8px}
+@media(max-width:760px){
+  #mapa .heading p{display:none}
+  #mapa .heading h1{font-size:24px;margin-bottom:4px}
+  .ds-acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ds-acciones .button:first-child{grid-column:1/-1}
+  .ds-acciones .button{min-height:48px;padding:8px 10px;font-size:15px}
+  .ds-estado{min-height:0;margin:2px 0 8px}
+}
+.ds-acciones .button{flex:1 1 200px;min-height:52px;font-size:16px}
+.ds-estado{min-height:24px;margin:6px 0;font-size:16px;font-weight:700}
+.ds-aviso{border:2px solid #8A5A00;background:#FFF1C2;margin-bottom:12px;font-size:16px}
+.ds-mapa{position:relative;z-index:0;isolation:isolate;height:min(62vh,540px);min-height:340px;margin-bottom:16px;border:2px solid var(--green);border-radius:12px;background:#DDE8E3 repeating-linear-gradient(0deg,transparent 0 39px,rgba(15,107,92,.12) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(15,107,92,.12) 39px 40px)}
+.ds-mapa.ds-marcando{cursor:crosshair;outline:4px solid var(--red);outline-offset:2px}
+.ds-pin span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid var(--green);font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ds-pin-agua span{border-color:#167DAB}.ds-pin-bano span{border-color:#6B4A9B}.ds-pin-otro span{border-color:#8A5A00}
+.leaflet-container a.leaflet-popup-close-button{width:44px;height:44px;font-size:24px;line-height:44px}
+.ds-popup{display:grid;gap:6px;font-size:16px}
+.ds-popup-btn{min-height:44px;border:2px solid var(--green);border-radius:10px;background:#fff;color:var(--green);font-weight:800;font-size:16px}
+.ds-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ds-item{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px;border:1px solid var(--border);border-radius:12px;font-size:17px}
+.ds-item-texto{flex:1 1 220px}
+.ds-item-acciones{display:flex;flex-wrap:wrap;gap:8px}
+.ds-item-acciones .button{flex:none;min-height:44px;font-size:15px}
+.ds-cercano{font-weight:800;color:var(--green);font-size:17px}
+#mapa label{display:block;font-size:16px;font-weight:700;margin-bottom:12px}
+#mapa input,#mapa select{display:block;width:100%;min-height:48px;font-size:17px;margin-top:4px}
+#mapa .breadcrumb button{min-height:44px;font-size:16px}
+html.ay-alto-contraste .ds-item,html.ay-alto-contraste .ds-pin span{background:var(--white)!important;color:var(--ink)!important;border-color:#333!important}
+html.ay-texto-grande #ds-lista *,html.ay-texto-grande #ds-estado{font-size:20px!important}
+.ds-aviso[hidden],#mapa [hidden]{display:none!important}
+
+.leaflet-control-layers-toggle{width:44px!important;height:44px!important}
+.leaflet-control-layers label{font-size:16px;min-height:36px;display:block}
+.ds-ayuda-mapa{font-size:15px!important;margin:-6px 0 12px}

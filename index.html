@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pausa que no cuesta: orientación preventiva para personas que trabajan bajo el sol.">
+  <title>Pausa que no cuesta</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/ayuda.css">
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/descanso.css">
+  <!-- IMPORTANTE: Los archivos JS se cargan en este orden. No cambiarlo sin revisar dependencias. -->
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/router.js" defer></script>
+  <script src="js/modules/profile.js" defer></script>
+  <script src="js/modules/weather.js" defer></script>
+  <script src="js/modules/planning.js" defer></script>
+  <script src="js/modules/alerts.js" defer></script>
+  <script src="js/modules/health.js" defer></script>
+  <script src="js/modules/team.js" defer></script>
+  <script src="js/modules/ayuda.js" defer></script>
+  <script src="lib/leaflet/leaflet.js" defer></script>
+  <script src="js/modules/descanso.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="mobile-bar">
+    <div class="brand"><span class="brand-mark">✚</span><span>Pausa que no cuesta</span></div>
+    <button id="mobile-menu" class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ Menú</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand desktop-brand"><span class="brand-mark">✚</span><span>Pausa que<br>no cuesta</span></div>
+      <nav aria-label="Navegación principal" class="nav">
+        <button class="nav-link active" data-page="inicio" type="button">⌂ &nbsp; Inicio · Clima</button>
+        <button class="nav-link" data-page="perfil" type="button">♙ &nbsp; Mi perfil</button>
+        <button class="nav-link" data-page="plan" type="button">☀ &nbsp; Mi plan de hoy</button>
+        <button class="nav-link" data-page="sombra" type="button">☂ &nbsp; Mi lugar de sombra</button>
+        <button class="nav-link" data-page="configuracion" type="button">⚙ &nbsp; Configurar avisos</button>
+        <button class="nav-link" data-page="alertas" type="button">◷ &nbsp; Centro de alertas</button>
+        <button class="nav-link" data-page="historial" type="button">▤ &nbsp; Historial y fuentes</button>
+        <button class="nav-link" data-page="sintomas" type="button">✚ &nbsp; Evaluar síntomas</button>
+        <button class="nav-link" data-page="companero" type="button">♡ &nbsp; Ayudar a otra persona</button>
+        <button class="nav-link" data-page="urgente" type="button">☎ &nbsp; Ayuda urgente</button>
+        <button class="nav-link" data-page="mapa" type="button">⌖ &nbsp; Lugares de descanso</button>
+        <button class="nav-link" data-page="senales" type="button">⚠ &nbsp; Señales de alarma</button>
+        <button class="nav-link" data-page="contactos" type="button">☺ &nbsp; Mis contactos de confianza</button>
+        <button class="nav-link" data-page="lectura" type="button">Aa &nbsp; Lectura y teclado</button>
+        <button class="nav-link" data-page="equipo" type="button">▣ &nbsp; Otro módulo del equipo</button>
+        <button class="nav-link" data-page="info" type="button">? &nbsp; Más información</button>
+      </nav>
+      <div class="sidebar-help">
+        <strong>¿Te sientes mal?</strong>
+        <p>Si hay confusión, desmayo o convulsiones, solicita ayuda urgente.</p>
+        <button class="button button-outline button-small" data-page="sintomas" type="button">Ver orientación</button>
+      </div>
+      <small class="sidebar-foot">Prototipo universitario · Consulta orientación adicional en “Más información”.</small>
+    </aside>
+    <div class="workspace">
+      <div class="topbar"><span>⌖ Lima Metropolitana · ubicación aproximada</span><span id="global-status" class="pill pill-muted">Sin datos meteorológicos actuales</span></div>
+      <main id="contenido" tabindex="-1">
+        <!-- INICIO: información principal. El perfil está en una pantalla independiente. -->
+        <section class="page" id="inicio">
+          <div class="heading"><span class="eyebrow">INICIO</span><h1>Clima y prevención durante tu jornada</h1><p>Consulta las condiciones de tu zona y accede a tu plan preventivo sin completar formularios cada vez.</p></div>
+          <div class="card home-intro" aria-label="Acceso rápido a tu jornada">
+            <div><h2 id="home-profile-title">Prepara tu primera jornada</h2><p id="home-profile-status">Registra tu actividad, horario y distrito una sola vez para personalizar el plan.</p></div>
+            <div class="button-row"><button type="button" id="home-profile-button" class="button button-green" data-page="perfil">Crear mi perfil</button><button type="button" class="button button-red" data-page="plan">Ver mi plan</button></div>
+          </div>
+          <div class="card weather-panel" aria-label="Clima y pronóstico actualizados">
+            <div class="weather-header"><div><span class="eyebrow">CLIMA DE TU ZONA</span><h2>Condiciones actuales estimadas</h2><p id="weather-location">Lima · Ubicación aproximada</p></div>
+            <div class="weather-header-actions"><button type="button" id="weather-help" class="button button-help" data-page="info" aria-label="Cómo usar el programa y más información">?</button><button type="button" id="weather-refresh-home" class="button button-outline">Actualizar clima</button></div></div>
+            <div class="weather-overview">
+              <div class="weather-metrics" aria-label="Información meteorológica esencial">
+                <div class="weather-metric"><small>Temperatura</small><strong id="weather-temp">—</strong></div>
+                <div class="weather-metric"><small>Sensación térmica</small><strong id="weather-feels">—</strong></div>
+                <div class="weather-metric"><small>Humedad relativa</small><strong id="weather-humidity">—</strong></div>
+                <div class="weather-metric weather-condition"><small>Condición del clima</small><strong id="weather-condition">—</strong></div>
+                <div class="weather-metric weather-peak-card"><small>Pico de calor</small><strong id="weather-peak">—</strong><span id="weather-peak-context" class="metric-detail">De tu jornada</span></div>
+              </div>
+              <div class="weather-chart-card">
+                <div class="weather-chart-head">
+                  <div class="weather-chart-clock"><span class="weather-clock-label">HORA ACTUAL · LIMA</span><strong id="weather-chart-time" class="weather-time-tag">--:--</strong></div>
+                  <h3>Temperatura de las últimas cinco horas</h3>
+                </div>
+                <svg id="weather-chart" viewBox="0 0 570 285" role="img" aria-label="Gráfico de temperatura por hora" preserveAspectRatio="xMidYMid meet"></svg>
+                <p id="weather-chart-legend" class="weather-chart-legend">Consultando datos para la gráfica…</p>
+              </div>
+            </div>
+            <p class="weather-data-hour">Hora de los datos meteorológicos: <span id="weather-hour">—</span></p>
+            <p id="weather-message" class="message" role="status" aria-live="polite">Consultando clima…</p>
+          </div>
+          <section class="card plan-preview" aria-label="Resumen preventivo personalizado">
+            <div class="preview-head"><div><span class="eyebrow">PLAN PREVENTIVO</span><h2>Recomendaciones para tu jornada</h2></div><button type="button" class="button button-green" data-page="plan">Ver plan completo</button></div>
+            <p id="home-plan-status" role="status">Guardando un perfil podrás ver recomendaciones para tu jornada.</p>
+            <div id="home-plan-items" class="suggestion-grid" aria-label="Recomendaciones principales"></div>
+            <p class="fineprint">Son recomendaciones preventivas generales; consulta “Más información” para conocer sus límites.</p>
+          </section>
+        </section>
+
+        <!-- PERFIL COMPARTIDO: pantalla independiente. Los módulos pueden leer Pausa.perfil.obtener(). -->
+        <section class="page" id="perfil" hidden>
+          <div class="breadcrumb"><button type="button" data-page="inicio">← Volver al inicio</button></div>
+          <div class="heading"><span class="eyebrow">CONFIGURACIÓN PERSONAL</span><h1>Mi perfil de trabajo</h1><p>Completa estos datos una sola vez. Puedes volver cuando cambien tu actividad o lugar de trabajo.</p></div>
+          <form id="profile-form">
+            <div class="card"><h2>¿En qué trabajas?</h2><div class="choice-grid">
+              <label class="choice"><input type="radio" name="oficio" value="ambulante" checked><span>Comerciante ambulante</span></label>
+              <label class="choice"><input type="radio" name="oficio" value="reciclador"><span>Reciclador</span></label>
+              <label class="choice"><input type="radio" name="oficio" value="obrero"><span>Obrero de construcción</span></label>
+            </div></div>
+            <div class="card"><h2>¿Cuál es tu horario habitual?</h2><div class="two-fields">
+              <label>Hora de inicio<input type="time" name="inicio" value="08:00" required></label>
+              <label>Hora de finalización<input type="time" name="fin" value="18:00" required></label>
+            </div><div class="two-fields"><label>Distrito donde trabajas
+                <select name="distrito" id="profile-district" required>
+                  <option value="">Selecciona tu distrito</option>
+                </select>
+                <span class="input-hint">La ubicación es aproximada; solo aparecen las zonas disponibles para el pronóstico.</span>
+              </label>
+              <label>Cómo trabajas<select name="movilidad"><option value="fijo">En un lugar fijo</option><option value="itinerante">Me desplazo por la ciudad</option></select></label></div>
+              <label class="check"><input type="checkbox" name="consideracion"><span>Necesito precauciones adicionales por motivos personales (opcional).</span></label>
+            </div>
+            <div class="button-row"><button type="submit" class="button button-red">Guardar perfil y ver mi plan</button><button type="button" class="button button-outline" id="clear-all">Borrar mis datos</button></div>
+            <p id="profile-message" class="message" role="status" aria-live="polite"></p>
+          </form>
+          <p class="fineprint">El perfil se guarda en este navegador. El distrito elegido se utiliza para consultar un pronóstico aproximado; no se comparte tu ubicación precisa ni se solicitan datos clínicos.</p>
+        </section>
+
+        <!-- MÓDULO ALERTAS: pantalla de plan -->
+        <section class="page" id="plan" hidden>
+          <div class="breadcrumb"><button type="button" data-page="inicio">← Menú principal</button><button type="button" data-page="configuracion">Configurar mis avisos</button></div>
+          <div class="heading"><span class="eyebrow">TU JORNADA</span><h1>Mi plan de hoy</h1><p id="profile-summary">Tu actividad y horario de trabajo.</p></div>
+          <div class="notice notice-warning"><strong>Pronóstico orientativo, no índice de riesgo ocupacional</strong><p id="plan-weather-note">Consultando datos…</p><button class="button button-outline button-small" id="weather-refresh" type="button">Actualizar pronóstico</button></div>
+          <section class="card" aria-label="Plan preventivo generado automáticamente">
+            <div class="preview-head"><div><span class="eyebrow">RECOMENDACIONES AUTOMÁTICAS</span><h2>Plan adaptado a tu trabajo</h2></div><span id="plan-date" class="pill pill-muted">—</span></div>
+            <p id="auto-plan-status" class="message" role="status">Preparando plan…</p>
+            <div class="preparation-status" aria-label="Estado de preparación de la jornada">
+              <div class="preparation-status-item"><span aria-hidden="true">💧</span><span id="plan-water-overview">Agua: pendiente</span></div>
+              <div class="preparation-status-item"><span aria-hidden="true">☂</span><span id="plan-shade-overview">Sombra: sin lugar guardado</span></div>
+            </div>
+            <div id="auto-plan-items" class="suggestion-grid"></div>
+          </section>
+          <section class="card action-plan" aria-label="Acciones rápidas para tu jornada">
+            <div class="preview-head"><div><span class="eyebrow">ACCIONES DE HOY</span><h2>Prepárate en pocos pasos</h2></div></div>
+            <div class="action-tiles">
+              <article class="action-tile"><span class="action-icon" aria-hidden="true">💧</span><h3>Agua antes de salir</h3><p>Lleva una botella con agua potable y ubica un punto confiable para rellenarla durante tu recorrido.</p><label class="check action-check"><input type="checkbox" id="plan-water-ready"><span>Ya tengo agua para esta jornada</span></label><p id="plan-water-status" class="action-status" role="status"></p></article>
+              <article class="action-tile"><span class="action-icon" aria-hidden="true">☂</span><h3>Mi lugar de sombra</h3><p id="plan-shade-summary">Guarda una alternativa cercana sin abandonar tu zona de trabajo.</p><button class="button button-outline button-small" type="button" data-page="sombra">Elegir lugar de sombra</button></article>
+              <article class="action-tile"><span class="action-icon" aria-hidden="true">⏱</span><h3>Una oportunidad para descansar</h3><p id="plan-pause-summary">Revisa las oportunidades para descansar durante tu jornada.</p><p class="action-status">Si aparece malestar, no esperes a un aviso para detener el esfuerzo y pedir ayuda.</p></article>
+            </div>
+          </section>
+          <section class="card" aria-label="Pronóstico durante tu jornada">
+            <h2>Pronóstico por horas de tu jornada</h2>
+            <p class="fineprint">Se comparan temperaturas previstas entre las horas de tu trabajo. Una hora relativamente más fresca no es necesariamente segura para tareas intensas.</p>
+            <div class="hourly-scroll"><table class="hourly-table"><thead><tr><th scope="col">Hora</th><th scope="col">Temperatura</th><th scope="col">Sensación térmica</th><th scope="col">Humedad</th><th scope="col">UV previsto</th></tr></thead><tbody id="plan-hourly-rows"><tr><td colspan="5">Consultando pronóstico…</td></tr></tbody></table></div>
+          </section>
+          <div class="card-grid grid-three">
+            <article class="card accent-yellow"><h2>☀ Mayor calor previsto</h2><p id="plan-heat">Consultando pronóstico horario…</p></article>
+            <article class="card accent-green"><h2>💧 Hidratación</h2><p>Ten agua potable disponible y bebe de acuerdo con tus necesidades y condiciones de trabajo.</p></article>
+            <article class="card"><h2>☂ Sombra y descanso</h2><p id="plan-advice">Busca opciones de sombra y reduce el esfuerzo si sientes malestar.</p></article>
+          </div>
+          <div class="card-grid grid-two">
+            <article class="card"><h2>Próximo recordatorio automático</h2><p id="next-reminder">Consulta los avisos de tu jornada.</p><div class="button-row"><button class="button button-green" type="button" data-page="alertas">Centro de alertas</button></div></article>
+            <article class="card"><h2>Acciones para tu jornada</h2><p>Prepara tus avisos y consulta cómo actuar si aparece malestar.</p><div class="button-row"><button class="button button-red" type="button" data-page="configuracion">Configurar avisos</button><button class="button button-outline" type="button" data-page="sintomas">Me siento mal</button></div></article>
+          </div>
+        </section>
+
+        <!-- ELECCIÓN DE SOMBRA: independiente de la configuración de avisos. -->
+        <section class="page" id="sombra" hidden>
+          <div class="breadcrumb"><button type="button" data-page="plan">← Volver a mi plan</button></div>
+          <div class="heading"><span class="eyebrow">PREPARACIÓN PARA LA JORNADA</span><h1>Mi lugar de sombra</h1><p>Guarda un lugar cercano que ya conozcas para recordarlo durante tu trabajo.</p></div>
+          <form id="shade-form" class="card">
+            <h2>¿Dónde puedes encontrar sombra?</h2>
+            <label>Tipo de sombra
+              <select name="sombraTipo" required>
+                <option value="">Selecciona una alternativa</option>
+                <option value="arbol">Árbol o parque</option>
+                <option value="toldo">Toldo o techo</option>
+                <option value="local">Local o espacio cubierto</option>
+                <option value="otra">Otro lugar</option>
+              </select>
+            </label>
+            <label>¿Cómo reconoces el lugar?
+              <input name="sombra" type="text" maxlength="100" required placeholder="Ej.: árbol frente al mercado">
+            </label>
+            <p class="fineprint">Este lugar lo registras tú. Comprueba que siga accesible y tenga sombra cuando lo necesites.</p>
+            <div class="button-row"><button class="button button-green" type="submit">Guardar lugar de sombra</button><button class="button button-outline" type="button" data-page="plan">Cancelar</button></div>
+            <p id="shade-feedback" class="message" role="status" aria-live="polite"></p>
+          </form>
+          <div class="card"><h2>Lugar guardado</h2><p id="shade-saved">Todavía no has guardado ningún lugar de sombra.</p></div>
+        </section>
+
+        <!-- MÓDULO ALERTAS: configuración -->
+        <section class="page" id="configuracion" hidden>
+          <div class="breadcrumb"><button type="button" data-page="plan">← Volver al plan</button></div>
+          <div class="heading"><span class="eyebrow">PREPARACIÓN</span><h1>Configurar alertas</h1><p>Tu perfil activa propuestas automáticas. Ajusta los avisos solo si lo necesitas.</p></div>
+          <form id="alert-settings-form">
+            <div class="card-grid grid-one">
+              <div class="card"><h2>Qué avisos recibir</h2>
+                <label class="check"><input name="automatico" type="checkbox" checked><span><strong>Activar avisos automáticos sugeridos</strong> según mi oficio, horario y pronóstico disponible.</span></label>
+                <label class="check"><input name="agua" type="checkbox" checked><span>Recordatorios para revisar mi hidratación</span></label>
+                <label class="check"><input name="pausa" type="checkbox" checked><span>Recordatorios para revisar una pausa</span></label>
+                <label class="check"><input name="sombraAviso" type="checkbox" checked><span>Recordatorios para buscar sombra</span></label>
+                <label class="check"><input name="clima" type="checkbox" checked><span>Avisarme antes de la hora más calurosa prevista (si hay pronóstico vigente)</span></label>
+                <label class="check"><input name="sonido" type="checkbox"><span><strong>Activar sonido insistente</strong> mientras el aviso esté pendiente (opcional). Puedes silenciar cada alarma sin cerrarla.</span></label>
+                <div class="button-row"><button id="test-sound" class="button button-outline button-small" type="button">▶ Probar sonido</button></div>
+                <p id="sound-message" class="fineprint" role="status" aria-live="polite">El sonido se repite mientras el aviso permanezca visible. El navegador puede limitarlo y siempre puedes silenciarlo.</p>
+              </div>
+            </div>
+            <div class="card"><h2>Ajustes opcionales</h2><p class="fineprint">En modo automático, el intervalo y la hora manual de pausa no se utilizan. Los intervalos de revisión son orientativos, no pautas médicas ni descansos obligatorios.</p><div class="two-fields">
+              <label>Intervalo de recordatorios generales<select name="intervalo"><option value="30">Cada 30 minutos</option><option value="60">Cada 60 minutos</option><option value="90" selected>Cada 90 minutos</option><option value="120">Cada 120 minutos</option></select></label>
+              <label>Hora de una pausa que quiero recordar<input name="pausaHora" type="time" value="12:00" required></label>
+            </div><p class="fineprint">El horario de la pausa lo eliges tú: la aplicación no calcula descansos obligatorios ni certifica condiciones seguras.</p>
+              <div class="button-row"><button class="button button-red" type="submit">Guardar configuración</button><button class="button button-outline" data-page="plan" type="button">Regresar al plan</button></div><p id="settings-message" class="message" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <!-- MÓDULO ALERTAS: Centro e historial -->
+        <section class="page" id="alertas" hidden>
+          <div class="breadcrumb"><button data-page="plan" type="button">← Volver al plan</button></div>
+          <div class="heading"><span class="eyebrow">DURANTE LA JORNADA</span><h1>Centro de alertas</h1><p>Los avisos ordinarios pueden atenderse o posponerse. Los avisos de posible emergencia requieren ayuda inmediata.</p></div>
+          <div class="card-grid grid-two">
+            <article class="card"><h2>Recordatorio actual</h2><div id="current-alert" aria-live="polite"><p>No hay alertas pendientes.</p></div><div class="button-row" id="alert-actions" hidden>
+              <button id="acknowledge-alert" class="button button-green" type="button">Entendido</button>
+              <button id="snooze-alert" class="button button-outline" type="button">Recordarme en 15 minutos</button>
+            </div><p id="alert-feedback" class="message" role="status"></p></article>
+            <article class="card"><h2>Próximos avisos</h2><p id="auto-alert-status" class="fineprint" role="status">Preparando programación…</p><div id="upcoming-alerts"><p>Guarda tu configuración para programar avisos.</p></div>
+              <div class="button-row"><button class="button button-outline" data-page="configuracion" type="button">Editar recordatorios</button></div></article>
+          </div>
+          <div class="card"><h2>Prueba de funcionamiento</h2><p>Este botón crea un aviso <strong>simulado</strong> de hidratación para verificar los botones y el historial. No usa datos meteorológicos.</p>
+            <button id="test-alert" class="button button-outline" type="button">Generar aviso de prueba</button></div>
+          <div class="card"><h2>Últimos avisos</h2><div id="short-history" class="history-list"><p>Aún no hay avisos.</p></div><button type="button" class="button button-outline" data-page="historial">Ver historial completo</button></div>
+        </section>
+        <section class="page" id="historial" hidden>
+          <div class="breadcrumb"><button data-page="alertas" type="button">← Centro de alertas</button></div>
+          <div class="heading"><span class="eyebrow">TRANSPARENCIA</span><h1>Historial y fuentes</h1><p>Revisa el origen de la información y qué recordatorios se mostraron.</p></div>
+          <div class="card"><h2>Información meteorológica</h2><p id="weather-status">Consultando pronóstico…</p><p><strong>Fuente:</strong> <span id="weather-source">Open-Meteo</span>. <strong>Última consulta:</strong> <span id="weather-updated">Sin consulta</span>.</p><a target="_blank" rel="noopener noreferrer" href="https://www.senamhi.gob.pe/?p=prediccion-tiempo">Consultar SENAMHI</a>
+          <p class="fineprint">Esta versión consulta el pronóstico de Open-Meteo, NO SENAMHI. No calcula un índice ocupacional de estrés térmico. El programa puede sugerir avisos preventivos usando comparaciones del pronóstico horario vigente, sin determinar descansos obligatorios ni declarar condiciones seguras.</p></div>
+          <div class="card"><h2>Actividad reciente</h2><div id="full-history" class="history-list"><p>No hay actividad registrada.</p></div><div class="button-row"><button class="button button-outline" id="clear-history" type="button">Borrar historial</button></div></div>
+        <article class="card"><h2>Cambios relevantes del pronóstico</h2><p class="fineprint">Se comparan dos consultas de Open-Meteo para el mismo distrito. Son cambios en pronósticos estimados, no mediciones de un sensor local.</p><div id="weather-changes" class="weather-changes" aria-live="polite"><p>No se han detectado cambios relevantes.</p></div></article>
+</section>
+        <!-- MÓDULO COMPARTIDO: emergencias de la versión anterior. -->
+        <section class="page" id="sintomas" hidden>
+          <div class="breadcrumb"><button data-page="plan" type="button">← Volver al plan</button></div>
+          <div class="heading"><span class="eyebrow">ORIENTACIÓN INICIAL</span><h1>¿Qué síntomas tienes?</h1><p>Esta sección no realiza diagnósticos ni reemplaza al personal de salud.</p></div>
+          <fieldset class="card"><legend>Selecciona los síntomas que observas</legend>
+            <label class="check"><input class="symptom" type="checkbox" value="mareo"><span>Mareo o dolor de cabeza</span></label>
+            <label class="check"><input class="symptom" type="checkbox" value="calambres"><span>Calambres</span></label>
+            <label class="check"><input class="symptom" type="checkbox" value="malestar"><span>Piel muy caliente o malestar intenso</span></label>
+            <label class="check"><input class="symptom" type="checkbox" value="grave"><span>Confusión, desmayo o convulsiones</span></label>
+          </fieldset>
+          <div id="symptom-result" class="notice notice-warning" role="status">Selecciona un síntoma para consultar una orientación inicial.</div>
+          <div class="card"><h2>Acciones iniciales</h2><p>Detén el esfuerzo ante el malestar y busca un lugar más fresco. Pide ayuda y sigue las indicaciones de personal sanitario. Si alguien está inconsciente, no le des líquidos por la boca.</p><div class="button-row"><a class="button button-red" href="tel:106">Llamar a SAMU 106</a><button class="button button-outline" data-page="companero" type="button">Ayudar a otra persona</button></div></div>
+        </section>
+        <section class="page" id="companero" hidden>
+          <div class="breadcrumb"><button data-page="plan" type="button">← Volver al plan</button></div>
+          <div class="heading"><span class="eyebrow">AYUDA</span><h1>Ayuda a otra persona</h1><p>Si hay desmayo, confusión o convulsiones, solicita ayuda médica urgente.</p></div>
+          <div class="card-grid grid-two">
+            <article class="card"><h2>1. Busca un lugar fresco</h2><p>Ayuda a trasladar a la persona a la sombra si puedes hacerlo de manera segura.</p></article>
+            <article class="card"><h2>2. Ayuda a enfriarse</h2><p>Afloja la ropa y utiliza agua fresca mientras esperas asistencia.</p></article>
+            <article class="card"><h2>3. Verifica si responde</h2><p>No ofrezcas bebidas por la boca a una persona inconsciente o que no pueda tragar.</p></article>
+            <article class="card"><h2>4. Solicita ayuda</h2><p>Sigue las indicaciones de los servicios de emergencia.</p><a class="button button-red" href="tel:106">Llamar a SAMU 106</a></article>
+          </div>
+        </section>
+        <!-- ESPACIO PARA OTROS INTEGRANTES: reemplazar contenido y crear js/modules/team.js o un módulo independiente. -->
+        <section class="page" id="equipo" hidden>
+          <div class="breadcrumb"><button data-page="inicio" type="button">← Menú principal</button></div>
+          <div class="heading"><span class="eyebrow">ESPACIO RESERVADO</span><h1>Otro módulo del equipo</h1><p>Esta sección está preparada para incorporar funcionalidades de otros integrantes sin modificar el módulo de alertas.</p></div>
+          <div class="card"><h2>Zona de integración</h2><p id="team-message">Los compañeros podrán reemplazar esta sección por sus pantallas.</p></div>
+        </section>
+        <section class="page" id="mapa" hidden>
+          <div class="breadcrumb"><button data-page="inicio" type="button">← Volver al inicio</button></div>
+          <div class="heading"><span class="eyebrow">LUGARES DE DESCANSO</span><h1>Mi mapa de lugares de descanso</h1><p>Marca dónde puedes parar a descansar: una sombra, agua o un baño. Solo tú ves tus marcas.</p></div>
+          <div class="button-row ds-acciones">
+            <button id="ds-modo" class="button button-green" type="button" aria-pressed="false">📍 Marcar un lugar tocando el mapa</button>
+            <button id="ds-centro" class="button button-outline" type="button">Marcar en el centro del mapa</button>
+            <button id="ds-ubic" class="button button-outline" type="button">Mostrar mi ubicación</button>
+          </div>
+          <p id="ds-estado" class="ds-estado" role="status" aria-live="polite"></p>
+          <div id="ds-sin-leaflet" class="notice ds-aviso" hidden><strong>El mapa no está disponible en este momento.</strong> Puedes guardar tu ubicación actual como lugar de descanso.<div class="button-row"><button id="ds-aqui" class="button button-green" type="button">Marcar mi ubicación actual</button></div></div>
+          <div id="ds-mapa" class="ds-mapa" role="region" aria-label="Mapa de lugares de descanso. Las marcas también están en la lista de abajo."></div>
+          <div id="ds-aviso-mapa" class="notice ds-aviso" hidden><strong>No se pudo cargar el mapa base.</strong> Revisa tu conexión a internet. Tus lugares guardados siguen en la lista de abajo.</div>
+          <p class="fineprint ds-ayuda-mapa">¿Ves cuadros grises o un aviso de bloqueo? Toca el botón de capas del mapa (arriba a la derecha) y elige otro mapa base.</p>
+          <form id="ds-form" class="card" hidden novalidate>
+            <h2 id="ds-form-titulo">Nuevo lugar de descanso</h2>
+            <label for="ds-nombre">Nombre (opcional)<input id="ds-nombre" type="text" maxlength="40" autocomplete="off"></label>
+            <label for="ds-tipo">Tipo de lugar<select id="ds-tipo"><option value="sombra">🌳 Sombra</option><option value="agua">💧 Agua</option><option value="bano">🚻 Baño</option><option value="otro">📍 Otro</option></select></label>
+            <label for="ds-nota">Nota (opcional)<input id="ds-nota" type="text" maxlength="120" autocomplete="off"></label>
+            <p id="ds-form-msg" role="alert" class="ay-error"></p>
+            <div class="button-row"><button class="button button-green ay-grande" type="submit">Guardar lugar</button><button id="ds-cancelar" class="button button-outline ay-grande" type="button">Cancelar</button></div>
+          </form>
+          <article class="card">
+            <h2>Mis lugares de descanso</h2>
+            <p id="ds-cercano" class="ds-cercano" role="status"></p>
+            <p id="ds-vacio">Todavía no marcaste ningún lugar. Toca «Marcar un lugar» y luego el mapa.</p>
+            <ul id="ds-lista" class="ds-lista"></ul>
+          </article>
+          <p class="fineprint">Privacidad: tus lugares se guardan solo en este dispositivo. Tu ubicación solo se usa si pulsas «Mostrar mi ubicación» y no se guarda. Las imágenes del mapa las descarga el proveedor elegido (OpenStreetMap o Esri), que puede ver la zona que estás mirando.</p>
+        </section>
+        <section class="page" id="urgente" hidden>
+          <div class="breadcrumb"><button data-page="inicio" type="button">← Volver al inicio</button></div>
+          <div class="heading"><span class="eyebrow">AYUDA URGENTE</span><h1>¿Necesitas ayuda ahora?</h1><p>Llama o avisa a alguien de confianza. Si hay desmayo, confusión o convulsiones, llama primero al 106.</p></div>
+          <div class="ay-llamadas" role="group" aria-label="Servicios de emergencia">
+            <a class="button button-red ay-llamada" href="tel:106">☎ Llamar al SAMU 106</a>
+            <a class="button button-red ay-llamada" href="tel:116">☎ Llamar a Bomberos 116</a>
+          </div>
+          <p class="fineprint">En el celular, la llamada usa la red telefónica: no necesita datos móviles, solo señal.</p>
+          <article class="card" id="ay-contacto-card">
+            <h2>Mi contacto de confianza</h2>
+            <div id="ay-acciones-contacto"></div>
+            <div id="ay-vista-mensaje" hidden>
+              <details class="ay-detalle"><summary>Ver el mensaje que se enviará</summary><p id="ay-mensaje-vista"></p></details>
+              <p class="fineprint">Se abre WhatsApp (o SMS) con el mensaje listo; solo falta pulsar «Enviar».</p>
+              <button class="ay-link" data-page="contactos" type="button">Cambiar o agregar contactos</button>
+            </div>
+            <form id="ay-sin-contacto" novalidate>
+              <p>Todavía no guardaste un contacto. Regístralo ahora con solo dos datos, o llama a emergencias arriba.</p>
+              <label for="ay-rapido-nombre">Nombre de tu contacto</label>
+              <input id="ay-rapido-nombre" type="text" autocomplete="off">
+              <label for="ay-rapido-tel">Celular (9 dígitos)</label>
+              <input id="ay-rapido-tel" type="text" inputmode="tel" autocomplete="off">
+              <p id="ay-rapido-msg" role="alert"></p>
+              <button class="button button-green ay-grande" type="submit">Guardar contacto</button>
+            </form>
+          </article>
+          <article class="card accent-yellow">
+            <h2>Qué hacer ahora</h2>
+            <ol class="ay-pasos">
+              <li>Deja de trabajar y busca sombra o un lugar fresco.</li>
+              <li>Pide ayuda. Si hay confusión o desmayo, llama al 106.</li>
+              <li>Afloja la ropa y refresca cuello, rostro y brazos con agua.</li>
+              <li>Si estás despierto y puedes tragar, toma agua en sorbos. No te quedes solo.</li>
+            </ol>
+            <div class="button-row"><button class="button button-outline" data-page="senales" type="button">Ver señales de alarma</button><button class="button button-outline" data-page="mapa" type="button">Ver mis lugares de descanso</button><button class="ay-link" data-page="limites" type="button">Límites de la orientación</button></div>
+          </article>
+        </section>
+        <section class="page" id="senales" hidden>
+          <div class="breadcrumb"><button data-page="inicio" type="button">← Volver al inicio</button></div>
+          <div class="heading"><span class="eyebrow">SEÑALES DE ALARMA</span><h1>¿Qué señales ves o sientes?</h1><p>Toca las que correspondan. Las rojas piden dejar de trabajar y llamar a emergencias.</p></div>
+          <div id="ay-senales-resultado" class="notice ay-resultado ay-resultado-ninguna" role="status" aria-live="polite">Toca las señales que sientes tú o que ves en otra persona.</div>
+          <h2 class="ay-grupo-titulo">🟡 Cansancio por calor: para y descansa</h2>
+          <div id="ay-lista-atencion" class="ay-lista"></div>
+          <h2 class="ay-grupo-titulo">🔴 Peligro: pide ayuda ya</h2>
+          <div id="ay-lista-grave" class="ay-lista"></div>
+          <div class="button-row"><button id="ay-limpiar" class="button button-outline" type="button">Borrar selección</button></div>
+          <p class="fineprint">Orientación preventiva, no diagnóstico. <button class="ay-link" data-page="limites" type="button">Ver límites</button></p>
+        </section>
+        <section class="page" id="contactos" hidden>
+          <div class="breadcrumb"><button data-page="urgente" type="button">← Ayuda urgente</button></div>
+          <div class="heading"><span class="eyebrow">MIS CONTACTOS</span><h1>Mis contactos de confianza</h1><p>Guarda hasta 2 personas a quienes avisar o llamar. Los datos se quedan solo en este dispositivo.</p></div>
+          <form id="ay-form-contactos" class="card" novalidate>
+            <h2>Contacto 1</h2>
+            <div class="ay-fila-contacto">
+              <label for="ay-nom1">Nombre<input id="ay-nom1" type="text" autocomplete="off"></label>
+              <label for="ay-par1">Parentesco<select id="ay-par1"></select></label>
+              <label for="ay-tel1">Celular (9 dígitos)<input id="ay-tel1" type="text" inputmode="tel" autocomplete="off"></label>
+            </div>
+            <button id="ay-quitar1" class="ay-link" type="button">Quitar contacto 1</button>
+            <h2>Contacto 2 (opcional)</h2>
+            <div class="ay-fila-contacto">
+              <label for="ay-nom2">Nombre<input id="ay-nom2" type="text" autocomplete="off"></label>
+              <label for="ay-par2">Parentesco<select id="ay-par2"></select></label>
+              <label for="ay-tel2">Celular (9 dígitos)<input id="ay-tel2" type="text" inputmode="tel" autocomplete="off"></label>
+            </div>
+            <button id="ay-quitar2" class="ay-link" type="button">Quitar contacto 2</button>
+            <p id="ay-contactos-msg" role="alert"></p>
+            <button class="button button-green ay-grande" type="submit">Guardar contactos</button>
+          </form>
+        </section>
+        <section class="page" id="lectura" hidden>
+          <div class="breadcrumb"><button data-page="inicio" type="button">← Volver al inicio</button></div>
+          <div class="heading"><span class="eyebrow">LECTURA Y TECLADO</span><h1>Leer mejor bajo el sol</h1><p>Elige cómo ver la aplicación. Se recuerda en este dispositivo.</p></div>
+          <div class="card">
+            <h2>Pantalla</h2>
+            <label class="ay-opcion" for="ay-opt-grande"><input id="ay-opt-grande" type="checkbox"><span><strong>Texto grande</strong>Letras más grandes en todas las pantallas.</span></label>
+            <label class="ay-opcion" for="ay-opt-contraste"><input id="ay-opt-contraste" type="checkbox"><span><strong>Alto contraste</strong>Letras muy oscuras sobre fondo crema, sin blanco brillante.</span></label>
+            <p id="ay-lectura-msg" role="status"></p>
+          </div>
+          <div class="card">
+            <h2>Usar la aplicación con teclado</h2>
+            <dl class="ay-teclas">
+              <dt><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>Avanzar o retroceder entre botones y campos; el borde azul o amarillo marca dónde estás.</dd>
+              <dt><kbd>Enter</kbd> o <kbd>Espacio</kbd></dt><dd>Activar el botón o casilla enfocada.</dd>
+              <dt>«Ir al contenido»</dt><dd>Al pulsar <kbd>Tab</kbd> al abrir la página aparece este enlace para saltar el menú.</dd>
+              <dt><kbd>Esc</kbd></dt><dd>Cerrar el menú en el celular.</dd>
+            </dl>
+          </div>
+        </section>
+        <section class="page" id="limites" hidden>
+          <div class="breadcrumb"><button data-page="inicio" type="button">← Volver al inicio</button></div>
+          <div class="heading"><span class="eyebrow">AVISO</span><h1>Límites de la orientación</h1><p>Qué puede ofrecer esta aplicación y cuándo acudir a profesionales.</p></div>
+          <div class="card"><h2>Qué ofrece</h2><p>Recomendaciones de prevención ocupacional para trabajar bajo el sol: hidratación, pausas, sombra y señales de alarma.</p><h2>Qué no es</h2><p>No es un diagnóstico médico ni un tratamiento, y no reemplaza la consulta con personal de salud ni un protocolo de seguridad laboral.</p></div>
+          <div class="notice notice-danger"><strong>Si hay síntomas graves o una emergencia, contacta de inmediato a los servicios públicos.</strong>
+            <div class="ay-llamadas"><a class="button button-red ay-llamada" href="tel:106">☎ SAMU 106</a><a class="button button-red ay-llamada" href="tel:116">☎ Bomberos 116</a></div></div>
+        </section>
+        <section class="page" id="info" hidden>
+          <div class="breadcrumb"><button data-page="inicio" type="button">← Menú principal</button></div>
+          <div class="heading"><span class="eyebrow">AYUDA Y DATOS</span><h1>Más información</h1><p>Conoce cómo usar el programa y de dónde provienen los datos climáticos.</p></div>
+          <div class="card-grid grid-two">
+            <article class="card"><h2>Guía rápida de uso</h2>
+              <ol class="info-list">
+                <li>Crea tu perfil con tu oficio, horario y distrito.</li>
+                <li>Revisa el clima y el pico de calor en la pantalla principal.</li>
+                <li>Consulta “Mi plan de hoy” para ver recomendaciones para tu jornada.</li>
+                <li>Configura o ajusta los avisos si lo necesitas.</li>
+                <li>Durante la jornada, atiende las alertas y revisa el historial.</li>
+              </ol>
+            </article>
+            <article class="card"><h2>Sobre los datos climáticos</h2>
+              <p>Esta versión consulta el pronóstico mediante <strong>Open-Meteo</strong>. Los datos son estimados por modelos meteorológicos y no equivalen a una medición local en tu puesto de trabajo.</p>
+              <p>Mostramos la hora de la consulta y el estado de la conexión para distinguir información reciente y copias guardadas. Para obtener el pronóstico enviamos a Open-Meteo las coordenadas aproximadas del distrito seleccionado, no tu dirección.</p>
+              <p>Esta versión <strong>no está conectada con SENAMHI</strong>. La integración con una fuente oficial peruana requiere comprobar disponibilidad y condiciones de acceso.</p>
+            </article>
+          </div>
+          <div class="card-grid grid-two">
+            <article class="card"><h2>Qué hace el programa</h2>
+              <ul class="info-list">
+                <li>Muestra clima actual estimado y un gráfico reciente.</li>
+                <li>Resume recomendaciones según tu perfil y el pronóstico.</li>
+                <li>Programa avisos preventivos mientras la web está abierta.</li>
+                <li>Guarda tu perfil y tu historial en este navegador.</li>
+              </ul>
+            </article>
+            <article class="card"><h2>Qué no hace</h2>
+              <ul class="info-list">
+                <li>No reemplaza atención médica ni protocolos de seguridad laboral.</li>
+                <li>No determina por sí sola si es seguro trabajar.</li>
+                <li>No pide tu GPS exacto ni sube tu perfil a un servidor propio. El servicio meteorológico recibe coordenadas aproximadas del distrito para devolver el pronóstico.</li>
+                <li>No garantiza alarmas con la página cerrada.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="card"><h2>Uso de tus datos</h2><p>El oficio, horario, distrito y preferencias se guardan con <strong>localStorage</strong> en este dispositivo y navegador. Puedes eliminarlos en “Mi perfil” con “Borrar mis datos”. Si compartes el dispositivo, otras personas podrían ver los datos guardados. Al borrar datos del navegador, perderás el perfil y el historial.</p><p>El acceso al clima requiere conexión. Las notificaciones son visuales mientras la página está abierta; el navegador puede restringir su sonido.</p></div>
+          <div class="card"><h2>Fuente y transparencia</h2><p><strong>Fuente meteorológica actual:</strong> <span id="weather-source-info">Open-Meteo</span></p><p><strong>Última consulta registrada:</strong> <span id="weather-updated-info">Sin consulta</span></p><p class="fineprint">Si necesitas revisar más detalle técnico e historial de avisos, también puedes abrir la sección “Historial y fuentes”.</p><div class="button-row"><button class="button button-outline" type="button" data-page="historial">Ver historial y fuentes</button></div></div>
+        </section>
+      </main>
+      <footer>Proyecto académico · Orientación general · No sustituye un protocolo médico o de seguridad laboral</footer>
+    </div>
+  </div>
+  <button id="ay-fab" class="ay-fab" type="button" data-page="urgente" aria-label="Pedir ayuda urgente">☎ Ayuda urgente</button>
+  <!-- Alerta en pantalla: solo aparece cuando la web está abierta. -->
+  <div id="alert-dialog" class="modal-cover" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-text" tabindex="-1">
+      <div class="modal-heading"><span class="alert-symbol" aria-hidden="true">🔔</span><span id="dialog-kind" class="eyebrow">RECORDATORIO</span></div>
+      <h2 id="dialog-title">Aviso para tu jornada</h2>
+      <p id="dialog-text"></p>
+      <p class="fineprint">Orientación preventiva, no diagnóstico ni medición de estrés térmico ocupacional. Los avisos aparecen solo con la web abierta.</p>
+      <p id="dialog-sound-state" class="fineprint" role="status"></p>
+      <button id="dialog-mute" class="button button-outline button-small" type="button" hidden>Silenciar esta alarma</button>
+      <div class="button-row"><button id="dialog-ack" type="button" class="button button-red">Entendido</button><button id="dialog-snooze" type="button" class="button button-outline">Recordarme después</button></div>
+    </div>
+  </div>
+</body>
+</html>
